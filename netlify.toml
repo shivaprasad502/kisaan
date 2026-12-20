@@ -1,0 +1,11 @@
+[build]
+  base = "frontend"
+  # npm ci reinstalls dependencies cleanly (the committed node_modules lacks executable bin permissions)
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+# Single-page app fallback so client-side routes (e.g. /login, /dashboard) don't 404 on refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
